@@ -69,6 +69,14 @@
       "Account Owner ID": "o-4",
       "Open Deal Stage": "",
       "Products": "Posture"
+    },
+    {
+      "Company Domain": "pine-metrics.example",
+      "Company Name": "Pine Metrics",
+      "Lifecycle Stage": "Lead",
+      "Account Owner ID": "",
+      "Open Deal Stage": "",
+      "Products": ""
     }
   ],
   "companies": {
@@ -185,6 +193,22 @@
       "Message": "test",
       "Pages Before Form": "",
       "Site Visits (14 Days)": ""
+    },
+    {
+      "Submission ID": "EX-7",
+      "Submitted At": "2026-09-22T12:20:00-07:00",
+      "First Name": "Drew",
+      "Last Name": "Stone",
+      "Email": "drew.stone@pine-metrics.example",
+      "Company Name": "Pine Metrics",
+      "Company Website": "https://pine-metrics.example",
+      "Job Title": "Director of Security",
+      "Country": "United States",
+      "State": "CA",
+      "Region (From IP)": "US West",
+      "Message": "We're already a Vantis customer. Can you send renewal pricing?",
+      "Pages Before Form": "/pricing; /security/soc2",
+      "Site Visits (14 Days)": "3"
     }
   ]
 }

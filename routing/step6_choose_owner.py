@@ -129,7 +129,11 @@ def handler(context):
             status, rule = "Hold", rule + " No active owner or backup is on the owner list."
     elif stop == "says_customer":
         status, lane = "Hold", "Check customer status"
-        rule = "They say they are a customer, but %s is not in the CRM file. Confirm before anyone in sales replies." % (f["domain"] or company)
+        crm = f.get("crm") or {}
+        if crm.get("stage"):
+            rule = "They say they are a customer, but the CRM lists %s as a %s, not a customer. Confirm before anyone in sales replies." % (crm["name"] or company, crm["stage"])
+        else:
+            rule = "They say they are a customer, but %s is not in the CRM file. Confirm before anyone in sales replies." % (f["domain"] or company)
     elif stop == "possible_customer":
         status, lane = "Hold", "Check customer status"
         rule = "The CRM has a %s with this company name (%s), but the domain here is %s. Confirm it is not the same company." % (
@@ -221,7 +225,7 @@ def handler(context):
         if f.get("no_clear_ask"):
             flags.append("They did not ask for a demo in the message. The pages they read are the buying signal.")
         crm = f.get("crm") or {}
-        if crm.get("stage") == "Lead":
+        if crm.get("stage") == "Lead" and stop != "says_customer":
             flags.append("Already in the CRM as a lead with no owner.")
 
     submitted = when(f["submitted_at"])

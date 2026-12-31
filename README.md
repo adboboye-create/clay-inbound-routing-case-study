@@ -6,7 +6,7 @@ A Clay workflow that gives every inbound form fill an owner, a hold or a clear c
 - **Built by:** Boboye Adeyemi
 - **Tools:** Clay tables (webhook source), Clay workflows (Python code steps, table lookups, company enrichment, AI classification, HTTP write-back)
 
-> **Result:** in a test of 45 form fills, all 45 ended with the outcome the routing rules call for, and all 21 qualified requests got a named rep. The typical request had an owner in 23 seconds and the slowest took 32. The test used 32 data credits, about 1.5 per qualified request.
+> **Result:** in a test of 45 form fills, all 45 ended with the outcome the routing rules call for, and all 21 qualified requests got a named rep. The typical request had an owner in 23 seconds and the slowest took 31. The test used 32 data credits, about 1.5 per qualified request.
 
 ## What's in this repo
 
@@ -14,7 +14,7 @@ A Clay workflow that gives every inbound form fill an owner, a hold or a clear c
 |---|---|
 | [`routing/`](routing/) | The six Python code steps from the Clay workflow, in run order. The main limits and word lists sit at the top of each file. |
 | [`examples/run_example.py`](examples/run_example.py) | Runs made-up form fills through the six steps locally, with a stand-in for Clay's `context`. |
-| [`examples/sample_requests.json`](examples/sample_requests.json) | Six made-up form fills, with made-up owners, CRM records and company data. |
+| [`examples/sample_requests.json`](examples/sample_requests.json) | Seven made-up form fills, with made-up owners, CRM records and company data. |
 
 The brief's data files aren't included.
 
@@ -39,6 +39,8 @@ EX-5 Tiny Ledger: Hold / Confirm company -> RevOps (Priya Shah) to clear
   Clay's data disagrees on size: it counts 45 people, under the 50 minimum, but its size band says 51-200 employees. Confirm before closing it.
 EX-6 test: Closed / Test or spam -> No owner needed
   Reads as a test entry or a sales pitch to us, not a request.
+EX-7 Pine Metrics: Hold / Check customer status -> RevOps (Priya Shah) to clear
+  They say they are a customer, but the CRM lists Pine Metrics as a Lead, not a customer. Confirm before anyone in sales replies.
 
 The brief for EX-1
 WHO: Alex Rivera, Head of Security, Northwind Cloud (northwind-cloud.example)
@@ -133,7 +135,7 @@ AI only labels messages the rules can't read, which happened twice in 45. Text i
 
 A wrong close loses a buyer, and a wrong route pitches a customer. These cases go to a person, with the reason on the row:
 
-- They say they're a customer, but they aren't in the CRM.
+- They say they're a customer, but the CRM has no record of them or lists them as a lead.
 - There's no company or email to work with.
 - Clay's data disagrees on whether the company sells software, or whether it has at least 50 people.
 
@@ -159,7 +161,8 @@ The 45 were 44 practice form fills plus one repeat, sent a second apart. The rep
 
 - **One company was closed as "not software" because of its industry label.** The check now reads the company description too.
 - **Two companies were closed as too small when the data disagreed.** One had a headcount of 45 and a listed size of 51 to 200. Both now go on hold.
-- **The full test was run again after the second fix.** Only those two decisions changed.
+- **One brief gave a wrong reason.** It said a company wasn't in the CRM, when the CRM listed it as a lead. The request was rightly held, and the brief now gives the real reason.
+- **The full test was run again after each of the last two fixes.** After the size fix, only those two decisions changed. After the wording fix, none did.
 
 ## Limits
 
