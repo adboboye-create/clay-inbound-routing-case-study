@@ -87,6 +87,20 @@ def page_words(pages):
     return out[0] if len(out) == 1 else ", ".join(out[:-1]) + " and " + out[-1] if out else ""
 
 
+def opener(message, pages):
+    """A first question for the call, based only on what they asked and the pages they read."""
+    p, out = " ".join(pages).lower(), []
+    if re.search(r"pricing|\bprices?\b|\bquote\b", message.lower()):
+        out.append("They asked about pricing, so have it ready.")
+    if "compare" in p:
+        out.append("They read a comparison page. Ask who else they are looking at.")
+    if "soc" in p:
+        out.append("They read the SOC 2 page. Ask if an audit date is driving this.")
+    if not out and "pricing" in p:
+        out.append("They read the pricing page. Ask about budget and timing.")
+    return " ".join(out) or "There are no pages to go on. Ask what prompted the request."
+
+
 def handler(context):
     f = json.loads(context.get_input("form"))
     size_hold = False
@@ -163,7 +177,7 @@ def handler(context):
             staff = nums[0]
             flags.append("No exact headcount, so the size band (%s) was used." % c["band"])
         elif staff is not None and len(nums) == 2 and not nums[0] <= staff <= nums[1]:
-            flags.append("Clay counts %s people, but the size band says %s. The count was used." % (format(staff, ","), c["band"]))
+            flags.append("Clay counts %s people, but the size band says %s. The count was used. Ask how big they are, because size decides which team owns this." % (format(staff, ","), c["band"]))
         region = f["region"] if f["region"] in ("US East", "US Central", "US West") else ""
         src = "their location"
         if not region:
@@ -250,12 +264,12 @@ def handler(context):
             why = "Read %s before the form." % pages if pages else "No pages recorded before the form."
             if visits and visits != "0":
                 why += " %s site visit%s in the 14 days before." % (visits, "" if visits == "1" else "s")
-            if qualified == "Yes":
-                why += " A qualified request is worth about $3,000 answered in 5 minutes and about $900 after a day (Vantis averages)."
             b.append("WHY NOW: " + why)
         b.append(("WHY YOU: " if owner else "WHY IT IS HELD: ") + rule + (" " + moved if moved else ""))
         if flags:
             b.append("CHECK FIRST: " + " ".join(flags))
+        if owner and lane in ("New business", "Enterprise (above target size)"):
+            b.append("OPEN WITH: " + opener(f["message"], f["pages"]))
         if owner:
             b.append("NEXT: Reply by %s.%s" % (due or "the end of the next 5 working minutes",
                      "" if in_hours in (True, None) else " It came in outside your hours, so the clock starts when you open."))
@@ -286,9 +300,18 @@ def handler(context):
         elif lane == "Check customer status":
             body = "Thanks for getting in touch. I want to get you to the right person first. Which email or company name is your Vantis account under?"
         elif size_hold:
-            body = "Thanks for getting in touch with Vantis. So I can get you to the right person, roughly how many people work at %s, and what would you like help with?" % company
+            body = "Thanks for getting in touch with Vantis.%s So I can get you to the right person, roughly how many people work at %s?" % (quoted, company)
         elif lane in ("Confirm company", "Missing details", "Confirm region") and not owner:
-            body = "Thanks for getting in touch with Vantis. So I can get you to the right person, could you reply with your work email, your company website and what you'd like help with?"
+            need = []
+            if f["personal_email"]:
+                need.append("your work email")
+            if not f["domain"]:
+                need.append("your company website")
+            if stop == "no_ask":
+                need.append("what you'd like help with")
+            if not need:
+                need.append("a line on what %s does" % company)
+            body = "Thanks for getting in touch with Vantis.%s So I can get you to the right person, could you reply with %s?" % (quoted, " and ".join([", ".join(need[:-1]), need[-1]] if len(need) > 1 else need))
         else:
             body = "Thanks for getting in touch with Vantis.%s What are you hoping to get tested, and is there a date you're working towards? If it's easier to talk, send me two times that suit you this week." % quoted
             if f["personal_email"]:

@@ -46,8 +46,9 @@ The brief for EX-1
 WHO: Alex Rivera, Head of Security, Northwind Cloud (northwind-cloud.example)
 ASKED: “We'd like a demo for our security team.” Sent Tue 22 Sep 2026, 11:30 AM PT.
 COMPANY: 310 employees, Software Development, HQ Oakland, California, US. Source: Clay.
-WHY NOW: Read the pricing page and the SOC 2 page before the form. 3 site visits in the 14 days before. A qualified request is worth about $3,000 answered in 5 minutes and about $900 after a day (Vantis averages).
+WHY NOW: Read the pricing page and the SOC 2 page before the form. 3 site visits in the 14 days before.
 WHY YOU: US software company with 310 employees: Mid-market, US West (from their location). Kim West is out of office, so this goes to their backup, Toni West.
+OPEN WITH: They read the SOC 2 page. Ask if an audit date is driving this.
 NEXT: Reply by Tue 22 Sep 2026, 11:35 AM PT.
 ```
 
@@ -141,7 +142,7 @@ A wrong close loses a buyer, and a wrong route pitches a customer. These cases g
 
 ### 5. A brief the rep can trust
 
-Each brief says who the person is, what they asked, what they read, why it came to this rep, what to check first and when to reply by. It's filled in by code from the form, the CRM, the owner list and Clay's company data. The reply is only a draft.
+Each brief says who the person is, what they asked, what they read, why it came to this rep, what to check first, how to open the call and when to reply by. It's filled in by code from the form, the CRM, the owner list and Clay's company data. The reply is only a draft.
 
 ## The result
 
