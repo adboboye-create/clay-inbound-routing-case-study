@@ -1,0 +1,190 @@
+{
+  "owners": [
+    {
+      "Owner ID": "o-1",
+      "Name": "Robin East",
+      "Team": "New business",
+      "Segment": "SMB",
+      "Region": "US East",
+      "Timezone": "America/New_York",
+      "Status": "Active",
+      "Backup Owner ID": "o-2"
+    },
+    {
+      "Owner ID": "o-2",
+      "Name": "Toni West",
+      "Team": "New business",
+      "Segment": "SMB",
+      "Region": "US West",
+      "Timezone": "America/Los_Angeles",
+      "Status": "Active",
+      "Backup Owner ID": "o-1"
+    },
+    {
+      "Owner ID": "o-3",
+      "Name": "Kim West",
+      "Team": "New business",
+      "Segment": "Mid-market",
+      "Region": "US West",
+      "Timezone": "America/Los_Angeles",
+      "Status": "Out of office",
+      "Backup Owner ID": "o-2"
+    },
+    {
+      "Owner ID": "o-4",
+      "Name": "Lee Accounts",
+      "Team": "Expansion",
+      "Segment": "Any",
+      "Region": "Any",
+      "Timezone": "America/Chicago",
+      "Status": "Left the company",
+      "Backup Owner ID": "o-5"
+    },
+    {
+      "Owner ID": "o-5",
+      "Name": "Max Accounts",
+      "Team": "Expansion",
+      "Segment": "Any",
+      "Region": "Any",
+      "Timezone": "America/Chicago",
+      "Status": "Active",
+      "Backup Owner ID": ""
+    },
+    {
+      "Owner ID": "support",
+      "Name": "Support queue",
+      "Team": "Support",
+      "Segment": "Any",
+      "Region": "Any",
+      "Timezone": "America/New_York",
+      "Status": "Active",
+      "Backup Owner ID": ""
+    }
+  ],
+  "crm": [
+    {
+      "Company Domain": "harbor-apps.example",
+      "Company Name": "Harbor Apps",
+      "Lifecycle Stage": "Customer",
+      "Account Owner ID": "o-4",
+      "Open Deal Stage": "",
+      "Products": "Posture"
+    }
+  ],
+  "companies": {
+    "northwind-cloud.example": {
+      "name": "Northwind Cloud",
+      "country": "US",
+      "industry": "Software Development",
+      "staff": 310,
+      "band": "201-500 employees",
+      "hq": "Oakland, California"
+    },
+    "tinyledger.example": {
+      "name": "Tiny Ledger",
+      "country": "US",
+      "industry": "Software Development",
+      "staff": 45,
+      "band": "51-200 employees",
+      "hq": "Boston, Massachusetts"
+    }
+  },
+  "forms": [
+    {
+      "Submission ID": "EX-1",
+      "Submitted At": "2026-09-22T11:30:00-07:00",
+      "First Name": "alex",
+      "Last Name": "rivera",
+      "Email": "ALEX.RIVERA@northwind-cloud.example",
+      "Company Name": "Northwind Cloud",
+      "Company Website": "https://northwind-cloud.example",
+      "Job Title": "Head of Security",
+      "Country": "United States",
+      "State": "CA",
+      "Region (From IP)": "US West",
+      "Message": "We'd like a demo for our security team.",
+      "Pages Before Form": "/pricing; /security/soc2",
+      "Site Visits (14 Days)": "3"
+    },
+    {
+      "Submission ID": "EX-2",
+      "Submitted At": "2026-09-22T11:31:00-07:00",
+      "First Name": "Alex",
+      "Last Name": "Rivera",
+      "Email": "alex.rivera@northwind-cloud.example",
+      "Company Name": "Northwind Cloud",
+      "Company Website": "https://northwind-cloud.example",
+      "Job Title": "Head of Security",
+      "Country": "United States",
+      "State": "CA",
+      "Region (From IP)": "US West",
+      "Message": "We'd like a demo for our security team.",
+      "Pages Before Form": "/pricing; /security/soc2",
+      "Site Visits (14 Days)": "3"
+    },
+    {
+      "Submission ID": "EX-3",
+      "Submitted At": "2026-09-22T12:00:00-07:00",
+      "First Name": "Sam",
+      "Last Name": "Chen",
+      "Email": "sam.chen@harbor-apps.example",
+      "Company Name": "Harbor Apps",
+      "Company Website": "https://harbor-apps.example",
+      "Job Title": "CISO",
+      "Country": "United States",
+      "State": "CA",
+      "Region (From IP)": "US West",
+      "Message": "Can we get pricing for a pen test?",
+      "Pages Before Form": "/pricing; /security/soc2",
+      "Site Visits (14 Days)": "3"
+    },
+    {
+      "Submission ID": "EX-4",
+      "Submitted At": "2026-09-22T12:05:00-07:00",
+      "First Name": "Jordan",
+      "Last Name": "Lee",
+      "Email": "jordan.lee@blue-kite.example",
+      "Company Name": "Blue Kite",
+      "Company Website": "https://blue-kite.example",
+      "Job Title": "IT Manager",
+      "Country": "United States",
+      "State": "CA",
+      "Region (From IP)": "US West",
+      "Message": "Our SSO login stopped working this morning.",
+      "Pages Before Form": "/pricing; /security/soc2",
+      "Site Visits (14 Days)": "3"
+    },
+    {
+      "Submission ID": "EX-5",
+      "Submitted At": "2026-09-22T12:10:00-07:00",
+      "First Name": "Casey",
+      "Last Name": "Morgan",
+      "Email": "casey.morgan@tinyledger.example",
+      "Company Name": "Tiny Ledger",
+      "Company Website": "https://tinyledger.example",
+      "Job Title": "VP Security",
+      "Country": "United States",
+      "State": "MA",
+      "Region (From IP)": "US East",
+      "Message": "Can you send a quote?",
+      "Pages Before Form": "/pricing; /security/soc2",
+      "Site Visits (14 Days)": "3"
+    },
+    {
+      "Submission ID": "EX-6",
+      "Submitted At": "2026-09-22T12:15:00-07:00",
+      "First Name": "test",
+      "Last Name": "test",
+      "Email": "test@test.example",
+      "Company Name": "test",
+      "Company Website": "",
+      "Job Title": "",
+      "Country": "United States",
+      "State": "",
+      "Region (From IP)": "",
+      "Message": "test",
+      "Pages Before Form": "",
+      "Site Visits (14 Days)": ""
+    }
+  ]
+}
